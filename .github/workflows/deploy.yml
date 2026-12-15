@@ -1,4 +1,5 @@
-name: Publicar imagen en Docker Hub
+
+name: Publicar imagen en Docker Hub y desplegar en Render
 
 on:
   push:
@@ -7,7 +8,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  build-and-push:
+  build-and-deploy:
     runs-on: ubuntu-latest
 
     steps:
@@ -29,3 +30,9 @@ jobs:
           context: .
           push: true
           tags: judy080/holamundomysql:latest
+
+      - name: Desplegar nueva imagen en Render
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          curl -fsS -X POST "$RENDER_DEPLOY_HOOK_URL"
